@@ -276,7 +276,7 @@ function FigmaApp() {
     ["Alimentacast — capas", "alimentacast", "36 frames"],
   ] as const;
   return (
-    <AppChrome toolbar["Recentes", "Rascunhos", "Times"] footer="autosave: sempre. memória: nem tanto.">
+    <AppChrome toolbar={["Recentes", "Rascunhos", "Times"]} footer="autosave: sempre. memória: nem tanto.">
       <div className="flex flex-col p-4">
         {files.map(([name, id, meta]) => (
           <button
@@ -465,7 +465,7 @@ function VSCodeApp() {
           {lines.map(([kw, rest], i) => (
             <div key={i}>
               <span className="text-hue-pink">{kw}</span>
-              <span className={rest.trim().startsWith("//") ? "text-muted-foreground italic" : ""}>
+              <span className={rest?.trim().startsWith("//") ? "text-muted-foreground italic" : ""}>
                 {rest}
               </span>
             </div>

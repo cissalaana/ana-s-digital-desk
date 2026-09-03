@@ -7,7 +7,7 @@ interface GlyphProps {
 }
 
 /** Hand-built folder shape — soft, slightly imperfect, not a library icon. */
-function FolderGlyph({ color, empty }: { color: string; empty?: boolean }) {
+function FolderGlyph({ color, empty }: { color: string; empty?: boolean | undefined }) {
   return (
     <svg viewBox="0 0 64 52" className="h-full w-full" aria-hidden="true">
       <defs>
@@ -41,7 +41,7 @@ function FolderGlyph({ color, empty }: { color: string; empty?: boolean }) {
   );
 }
 
-function FileGlyph({ color, kind }: { color: string; kind?: string }) {
+function FileGlyph({ color, kind }: { color: string; kind?: string | undefined }) {
   const tag = kind === "pdf" ? "PDF" : kind === "fig" ? "FIG" : kind === "img" ? "PNG" : "TXT";
   return (
     <svg viewBox="0 0 52 62" className="h-full w-full" aria-hidden="true">
@@ -72,7 +72,7 @@ function FileGlyph({ color, kind }: { color: string; kind?: string }) {
   );
 }
 
-function AppMark({ glyph, color }: { glyph?: string; color: string }) {
+function AppMark({ glyph, color }: { glyph?: string | undefined; color: string }) {
   const stroke = color;
   switch (glyph) {
     case "figma":
@@ -155,7 +155,7 @@ function AppMark({ glyph, color }: { glyph?: string; color: string }) {
   }
 }
 
-function AppGlyph({ glyph, color }: { glyph?: string; color: string }) {
+function AppGlyph({ glyph, color }: { glyph?: string | undefined; color: string }) {
   return (
     <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
       <rect

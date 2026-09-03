@@ -8,7 +8,7 @@ import type { AccentKey, ItemDef, Vec } from "@/lib/desktop/types";
 interface Props {
   item: ItemDef;
   accent: AccentKey;
-  customColor?: string;
+  customColor?: string | undefined;
   pos: Vec;
   selected: boolean;
   bounds: { w: number; h: number };
